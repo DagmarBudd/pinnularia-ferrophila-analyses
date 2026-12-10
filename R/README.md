@@ -8,6 +8,9 @@
 | `6_outline_replicate/` | `D:/DP_FINAL/6. Outline_replicate_R/` | 6: outline measurement error |
 | `7_shape/` | `D:/DP_FINAL/7. Shape_R/` | 7: allometry, shape PCA, disparity |
 
+The R steps were run locally in `D:/DP_FINAL/` (Windows; the paths in the scripts and in the console logs refer to it).
+The same folders, with all inputs and outputs, are archived as `MyDrive/Diploma thesis/` and in the Zenodo data.
+
 Every function takes the data folder as an argument and does not change the working directory.
 Input data (`.tps`, `sliders.csv`) come from the export of part 2 and are not in this repository.
 
