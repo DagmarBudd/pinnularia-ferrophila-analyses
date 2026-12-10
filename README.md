@@ -28,6 +28,7 @@ past/              PAST 4.11 as an independent check      → README: past/READM
 docs/              pipeline_overview, reproducibility, deviations_from_plan, data_availability
 environment/       Python and R package versions
 logs/              console logs of the final R runs
+helpers/           notebooks that only draw figures (map, tpsRelw grids) → README: helpers/README.md
 ```
 
 ## Order of work
