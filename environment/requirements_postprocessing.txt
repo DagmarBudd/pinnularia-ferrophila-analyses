@@ -1,0 +1,9 @@
+# Notebooks A0-A13 (Google Colab, Python 3.13.18). Versions of the run of 3 Dec 2026.
+# statsmodels and openpyxl versions were not recorded (use the Colab defaults).
+numpy==2.4.6
+scipy==1.16.3
+pandas==2.2.3
+matplotlib==3.10.0
+statsmodels
+openpyxl
+pillow
