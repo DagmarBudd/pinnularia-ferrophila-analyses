@@ -1,0 +1,62 @@
+
+R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
+Copyright (C) 2025 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+[Previously saved workspace restored]
+
+> base5 <- "D:/DP_FINAL/5. Object_symmetry_R"
+> source(file.path(base5, "check_pd_mean.R"))
+> check_pd_mean(file.path(base5, "ALL"))
+
+No curves detected; all points appear to be fixed landmarks.
+
+No curves detected; all points appear to be fixed landmarks.
+PD from the mean configuration ...
+PD from cw only ...
+PD from ccw only ...
+
+===== ALL : 240 valves; PD vs object_symmetry/proc_dist_symm.txt =====
+               r median_diff_pct max_diff_pct max_abs_diff
+mean_tps 1.00000         0.00019      0.00298      0.00000
+cw_only  0.98965         2.77307     16.87562      0.00179
+ccw_only 0.99030         3.09822     19.96018      0.00190
+
+OK: mean configuration gives the same PD (< 1 % per valve)
+Warning messages:
+1: package ‘geomorph’ was built under R version 4.5.3 
+2: package ‘RRPP’ was built under R version 4.5.3 
+3: package ‘shapes’ was built under R version 4.5.3 
+> # s priamo načítaným mean.tps z exportu:
+> check_pd_mean(file.path(base5, "ALL"), mean_tps = "D:/DP_FINAL/3. Symmetry_R/ALL/mean.tps")
+
+No curves detected; all points appear to be fixed landmarks.
+
+No curves detected; all points appear to be fixed landmarks.
+
+No curves detected; all points appear to be fixed landmarks.
+max |mean.tps - (cw + ccw_as_cw)/2| = 3.21e-06 
+PD from the mean configuration ...
+PD from cw only ...
+PD from ccw only ...
+
+===== ALL : 240 valves; PD vs object_symmetry/proc_dist_symm.txt =====
+               r median_diff_pct max_diff_pct max_abs_diff
+mean_tps 1.00000         0.00022      0.00294      0.00000
+cw_only  0.98965         2.77307     16.87562      0.00179
+ccw_only 0.99030         3.09822     19.96018      0.00190
+
+OK: mean configuration gives the same PD (< 1 % per valve)
+> 

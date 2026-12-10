@@ -1,0 +1,406 @@
+
+R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
+Copyright (C) 2025 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+[Previously saved workspace restored]
+
+> base7 <- "C:/Users/ASUS/Desktop/Diploma thesis/7. Shape_R"
+> source(file.path(base7, "shape_analyses.R"))
+> res <- shape_analyses(mean_file = "C:/Users/ASUS/Desktop/Diploma thesis/3. Symmetry_R/ALL/mean.tps",
++                       out_dir   = file.path(base7, "ALL"))
+
+==================== Environment ====================
+R version 4.5.1 (2025-06-13 ucrt)
+geomorph   4.1.2
+RRPP       2.2.6
+Matrix     1.7.3
+ape        5.8.1
+date: 2026-11-28 19:19 | seed: 2026 | iter: 999
+input: C:\Users\ASUS\Desktop\Diploma thesis\3. Symmetry_R\ALL\mean.tps
+
+No curves detected; all points appear to be fixed landmarks.
+240 valves, 68 points; per sample: 30 / 30 / 30 / 30 / 30 / 30 / 30 / 30
+centroid size (um): median 130.8, range 80.5-163
+
+==================== 1. Allometry ====================
+
+-- pooled: shape ~ log(CS)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Ordinary Least Squares 
+Sums of Squares and Cross-products: Type I 
+Effect sizes (Z) based on F distributions
+
+           Df       SS       MS     Rsq      F     Z Pr(>F)    
+logCS       1 0.172581 0.172581 0.69048 530.94 4.571  0.001 ***
+Residuals 238 0.077361 0.000325 0.30952                        
+Total     239 0.249942                                         
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call: procD.lm(f1 = coords ~ logCS, iter = 
+iter, seed = seed, data = gdf, 
+print.progress = FALSE)
+
+-- shape ~ log(CS) * sample (type I SS: size first, then sample, then slopes)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Ordinary Least Squares 
+Sums of Squares and Cross-products: Type I 
+Effect sizes (Z) based on F distributions
+
+              Df       SS       MS     Rsq        F      Z Pr(>F)    
+logCS          1 0.172581 0.172581 0.69048 614.8365 4.6379  0.001 ***
+sample         7 0.008831 0.001262 0.03533   4.4944 5.3839  0.001 ***
+logCS:sample   7 0.005655 0.000808 0.02262   2.8779 4.9407  0.001 ***
+Residuals    224 0.062876 0.000281 0.25156                           
+Total        239 0.249942                                            
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call: procD.lm(f1 = coords ~ logCS * sample, 
+iter = iter, seed = seed, data = gdf, 
+print.progress = FALSE)
+
+-- shape ~ sample (without size)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Ordinary Least Squares 
+Sums of Squares and Cross-products: Type I 
+Effect sizes (Z) based on F distributions
+
+           Df      SS        MS     Rsq      F      Z Pr(>F)    
+sample      7 0.10070 0.0143851 0.40288 22.361 8.8153  0.001 ***
+Residuals 232 0.14925 0.0006433 0.59712                         
+Total     239 0.24994                                           
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call: procD.lm(f1 = coords ~ sample, iter = 
+iter, seed = seed, data = gdf, 
+print.progress = FALSE)
+
+-- common vs separate slopes (model comparison)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Ordinary Least Squares 
+Effect sizes (Z) based on F distributions
+
+                               ResDf Df      RSS        SS         MS      Rsq
+coords ~ logCS + sample (Null)   231  1 0.068530                      0.000000
+coords ~ logCS * sample          224  7 0.062876 0.0056548 0.00080782 0.022624
+Total                            239    0.249942                              
+                                    F      Z Pr(>F)    
+coords ~ logCS + sample (Null)                         
+coords ~ logCS * sample        2.8779 4.9407  0.001 ***
+Total                                                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-- sensitivity without kyseleckyhamr_hno3_2024_10_26 (n = 210)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Ordinary Least Squares 
+Sums of Squares and Cross-products: Type I 
+Effect sizes (Z) based on F distributions
+
+           Df       SS       MS     Rsq      F      Z Pr(>F)    
+logCS       1 0.058534 0.058534 0.47361 187.15 4.7069  0.001 ***
+Residuals 208 0.065057 0.000313 0.52639                         
+Total     209 0.123591                                          
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call: procD.lm(f1 = coords ~ logCS, iter = 
+iter, seed = seed, data = gdf_s, 
+print.progress = FALSE)
+
+Analysis of Variance, using Residual Randomization
+Permutation procedure: Randomization of null model residuals 
+Number of permutations: 1000 
+Estimation method: Ordinary Least Squares 
+Sums of Squares and Cross-products: Type I 
+Effect sizes (Z) based on F distributions
+
+              Df       SS       MS     Rsq        F      Z Pr(>F)    
+logCS          1 0.058534 0.058534 0.47361 210.1090 4.7538  0.001 ***
+sample         6 0.007907 0.001318 0.06398   4.7305 6.2352  0.001 ***
+logCS:sample   6 0.002546 0.000424 0.02060   1.5230 1.9106  0.024 *  
+Residuals    196 0.054604 0.000279 0.44181                           
+Total        209 0.123591                                            
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call: procD.lm(f1 = coords ~ logCS * sample, 
+iter = iter, seed = seed, data = gdf_s, 
+print.progress = FALSE)
+
+-- allometry within each sample (Holm-adjusted p for 8 tests)
+                   sample  n    Rsq      F    Z     p CS_min CS_max p_holm
+1 (a) Farská kyselka 2021 30 0.6198  45.65 3.17 0.001  119.3  163.0  0.008
+2 (b) Farská kyselka 2025 30 0.5208  30.43 3.50 0.001  102.6  142.9  0.008
+3         (c) Číhaná 2021 30 0.2694  10.33 3.32 0.001  113.8  149.1  0.008
+4         (d) Číhaná 2024 30 0.5150  29.74 3.27 0.001   97.9  152.0  0.008
+5        (e) Čiperka 2025 30 0.2767  10.71 3.67 0.001  107.2  154.3  0.008
+6          (f) Agnes 2024 30 0.2737  10.55 3.18 0.001  111.4  154.4  0.008
+7 (g) Kyselecký hamr 2024 30 0.8467 154.66 3.94 0.001   80.5  131.1  0.008
+8       (h) Radiovka 2024 30 0.3983  18.53 3.22 0.001  106.7  155.9  0.008
+
+-- pairwise angles between allometric slopes (deg), Holm over 28 pairs
+                                           comparison    angle           Z
+1  (a) Farská kyselka 2021 vs (b) Farská kyselka 2025 10.29949 -0.75988090
+2          (a) Farská kyselka 2021 vs (c) Číhaná 2021 24.31082  2.51677751
+3          (a) Farská kyselka 2021 vs (d) Číhaná 2024 12.54716  0.25602979
+4         (a) Farská kyselka 2021 vs (e) Čiperka 2025 14.63334  0.55473507
+5           (a) Farská kyselka 2021 vs (f) Agnes 2024 21.65981  2.15094429
+6  (a) Farská kyselka 2021 vs (g) Kyselecký hamr 2024 13.54278  1.36602181
+7        (a) Farská kyselka 2021 vs (h) Radiovka 2024 10.98591 -0.45003831
+8          (b) Farská kyselka 2025 vs (c) Číhaná 2021 23.75357  2.58559282
+9          (b) Farská kyselka 2025 vs (d) Číhaná 2024 10.99368 -0.04777795
+10        (b) Farská kyselka 2025 vs (e) Čiperka 2025 13.36691  0.37786376
+11          (b) Farská kyselka 2025 vs (f) Agnes 2024 18.69805  1.67750230
+12 (b) Farská kyselka 2025 vs (g) Kyselecký hamr 2024 11.85732  1.24128321
+13       (b) Farská kyselka 2025 vs (h) Radiovka 2024 10.89288 -0.18836163
+14                 (c) Číhaná 2021 vs (d) Číhaná 2024 25.00252  2.96620095
+15                (c) Číhaná 2021 vs (e) Čiperka 2025 26.79914  2.91305574
+16                  (c) Číhaná 2021 vs (f) Agnes 2024 25.50143  2.55913971
+17         (c) Číhaná 2021 vs (g) Kyselecký hamr 2024 21.04860  2.66531870
+18               (c) Číhaná 2021 vs (h) Radiovka 2024 21.74909  2.22463627
+19                (d) Číhaná 2024 vs (e) Čiperka 2025 13.79635  0.55039338
+20                  (d) Číhaná 2024 vs (f) Agnes 2024 18.27099  1.62176958
+21         (d) Číhaná 2024 vs (g) Kyselecký hamr 2024 11.65401  1.21818943
+22               (d) Číhaná 2024 vs (h) Radiovka 2024 15.11934  1.35285026
+23                 (e) Čiperka 2025 vs (f) Agnes 2024 21.46475  1.91068224
+24        (e) Čiperka 2025 vs (g) Kyselecký hamr 2024 17.72452  2.43013422
+25              (e) Čiperka 2025 vs (h) Radiovka 2024 13.75998  0.44463327
+26          (f) Agnes 2024 vs (g) Kyselecký hamr 2024 14.17261  1.11444616
+27                (f) Agnes 2024 vs (h) Radiovka 2024 19.22690  1.84359769
+28       (g) Kyselecký hamr 2024 vs (h) Radiovka 2024 13.99428  1.86385941
+   Pr > angle p_holm
+1       0.773  1.000
+2       0.007  0.168
+3       0.397  1.000
+4       0.288  1.000
+5       0.018  0.360
+6       0.090  1.000
+7       0.668  1.000
+8       0.006  0.150
+9       0.533  1.000
+10      0.348  1.000
+11      0.041  0.656
+12      0.111  1.000
+13      0.575  1.000
+14      0.001  0.028
+15      0.002  0.054
+16      0.007  0.168
+17      0.003  0.078
+18      0.012  0.252
+19      0.292  1.000
+20      0.057  0.855
+21      0.115  1.000
+22      0.098  1.000
+23      0.033  0.594
+24      0.008  0.176
+25      0.330  1.000
+26      0.130  1.000
+27      0.036  0.612
+28      0.031  0.589
+
+-- pairwise differences of mean shape after size (common slope), Holm over 28 pairs
+                                           comparison           d          Z
+1  (a) Farská kyselka 2021 vs (b) Farská kyselka 2025 0.010622643  2.6538497
+2          (a) Farská kyselka 2021 vs (c) Číhaná 2021 0.005835796  1.1053627
+3          (a) Farská kyselka 2021 vs (d) Číhaná 2024 0.011831417  3.2423773
+4         (a) Farská kyselka 2021 vs (e) Čiperka 2025 0.006406067  1.2950181
+5           (a) Farská kyselka 2021 vs (f) Agnes 2024 0.014523033  3.8960512
+6  (a) Farská kyselka 2021 vs (g) Kyselecký hamr 2024 0.008020937  1.1980807
+7        (a) Farská kyselka 2021 vs (h) Radiovka 2024 0.010097447  2.8370856
+8          (b) Farská kyselka 2025 vs (c) Číhaná 2021 0.012077880  3.1626043
+9          (b) Farská kyselka 2025 vs (d) Číhaná 2024 0.004150379 -0.1509504
+10        (b) Farská kyselka 2025 vs (e) Čiperka 2025 0.007714125  1.9340844
+11          (b) Farská kyselka 2025 vs (f) Agnes 2024 0.007799247  1.8505430
+12 (b) Farská kyselka 2025 vs (g) Kyselecký hamr 2024 0.006252872  1.0155386
+13       (b) Farská kyselka 2025 vs (h) Radiovka 2024 0.006491432  1.2888964
+14                 (c) Číhaná 2021 vs (d) Číhaná 2024 0.013317588  3.5099134
+15                (c) Číhaná 2021 vs (e) Čiperka 2025 0.007757566  1.9033943
+16                  (c) Číhaná 2021 vs (f) Agnes 2024 0.016432472  4.1374162
+17         (c) Číhaná 2021 vs (g) Kyselecký hamr 2024 0.009890609  2.0195484
+18               (c) Číhaná 2021 vs (h) Radiovka 2024 0.009669649  2.7830507
+19                (d) Číhaná 2024 vs (e) Čiperka 2025 0.009491471  2.6023058
+20                  (d) Číhaná 2024 vs (f) Agnes 2024 0.005592772  0.7859974
+21         (d) Číhaná 2024 vs (g) Kyselecký hamr 2024 0.007105807  1.5407289
+22               (d) Číhaná 2024 vs (h) Radiovka 2024 0.006273205  1.1629219
+23                 (e) Čiperka 2025 vs (f) Agnes 2024 0.012892974  3.5376265
+24        (e) Čiperka 2025 vs (g) Kyselecký hamr 2024 0.005259053  0.1076208
+25              (e) Čiperka 2025 vs (h) Radiovka 2024 0.009004510  2.4869016
+26          (f) Agnes 2024 vs (g) Kyselecký hamr 2024 0.010771969  2.2328908
+27                (f) Agnes 2024 vs (h) Radiovka 2024 0.008891977  2.4188345
+28       (g) Kyselecký hamr 2024 vs (h) Radiovka 2024 0.007537201  1.1009466
+   Pr > d p_holm
+1   0.003  0.063
+2   0.138  1.000
+3   0.001  0.028
+4   0.109  1.000
+5   0.001  0.028
+6   0.113  1.000
+7   0.001  0.028
+8   0.001  0.028
+9   0.560  1.000
+10  0.026  0.375
+11  0.037  0.481
+12  0.154  1.000
+13  0.104  1.000
+14  0.001  0.028
+15  0.037  0.481
+16  0.001  0.028
+17  0.025  0.375
+18  0.004  0.080
+19  0.005  0.095
+20  0.208  1.000
+21  0.065  0.715
+22  0.114  1.000
+23  0.001  0.028
+24  0.448  1.000
+25  0.006  0.108
+26  0.011  0.176
+27  0.009  0.153
+28  0.142  1.000
+saved Fig_allometry (.png, .svg)
+saved Fig_allometry_by_sample (.png, .svg)
+
+==================== 2. Shape PCA ====================
+       PC   variance percent cumulative
+Comp1   1 8.4516e-04   80.82      80.82
+Comp2   2 3.7191e-05    3.56      84.37
+Comp3   3 2.7687e-05    2.65      87.02
+Comp4   4 2.4687e-05    2.36      89.38
+Comp5   5 1.4924e-05    1.43      90.81
+Comp6   6 1.3786e-05    1.32      92.13
+Comp7   7 1.1522e-05    1.10      93.23
+Comp8   8 1.0411e-05    1.00      94.22
+Comp9   9 7.7712e-06    0.74      94.97
+Comp10 10 7.1024e-06    0.68      95.65
+correlation of PC1-PC4 scores with log CS: 0.924, -0.004, -0.02, 0.045
+
+-- length/width ratio of the PC extremes (consensus 5.12)
+      PC percent r_logCS LW_min LW_consensus LW_max
+Comp1  1   80.82   0.924   3.26         5.12   6.37
+Comp2  2    3.56  -0.004   5.06         5.12   5.07
+Comp3  3    2.65  -0.020   5.10         5.12   5.11
+Comp4  4    2.36   0.045   5.10         5.12   5.09
+PC1: largest shifts (min -> max) at landmarks 57, 56, 58, 50, 51, 19, 55, 52; internal landmarks 1-6 carry 3 % of the squared shift
+PC2: largest shifts (min -> max) at landmarks 6, 1, 4, 5, 3, 2, 34, 35; internal landmarks 1-6 carry 89 % of the squared shift
+PC3: largest shifts (min -> max) at landmarks 4, 1, 6, 5, 35, 36, 34, 9; internal landmarks 1-6 carry 72 % of the squared shift
+PC4: largest shifts (min -> max) at landmarks 4, 1, 6, 10, 41, 40, 67, 36; internal landmarks 1-6 carry 30 % of the squared shift
+saved Fig_PCA (.png, .svg)
+
+==================== 3. Morphological disparity ====================
+
+-- raw: coords ~ 1
+                   sample  n Procrustes_var
+1 (a) Farská kyselka 2021 30     0.00082458
+2 (b) Farská kyselka 2025 30     0.00060651
+3         (c) Číhaná 2021 30     0.00030087
+4         (d) Číhaná 2024 30     0.00048933
+5        (e) Čiperka 2025 30     0.00036405
+6          (f) Agnes 2024 30     0.00098474
+7 (g) Kyselecký hamr 2024 30     0.00391010
+8       (h) Radiovka 2024 30     0.00085126
+pairs with p < 0.05: 7 of 28 (after Holm: 7)
+                  sample_1                sample_2  abs_diff     p p_holm
+16          (f) Agnes 2024 (g) Kyselecký hamr 2024 0.0029253 0.001  0.028
+17         (d) Číhaná 2024 (g) Kyselecký hamr 2024 0.0034207 0.001  0.028
+18         (c) Číhaná 2021 (g) Kyselecký hamr 2024 0.0036092 0.001  0.028
+19        (e) Čiperka 2025 (g) Kyselecký hamr 2024 0.0035460 0.001  0.028
+20 (a) Farská kyselka 2021 (g) Kyselecký hamr 2024 0.0030855 0.001  0.028
+21 (b) Farská kyselka 2025 (g) Kyselecký hamr 2024 0.0033036 0.001  0.028
+28 (g) Kyselecký hamr 2024       (h) Radiovka 2024 0.0030588 0.001  0.028
+
+-- sizecorr: coords ~ logCS
+                   sample  n Procrustes_var
+1 (a) Farská kyselka 2021 30     0.00024144
+2 (b) Farská kyselka 2025 30     0.00029007
+3         (c) Číhaná 2021 30     0.00029930
+4         (d) Číhaná 2024 30     0.00024940
+5        (e) Čiperka 2025 30     0.00030688
+6          (f) Agnes 2024 30     0.00042989
+7 (g) Kyselecký hamr 2024 30     0.00035810
+8       (h) Radiovka 2024 30     0.00040364
+pairs with p < 0.05: 8 of 28 (after Holm: 1)
+                  sample_1                sample_2   abs_diff     p p_holm
+1           (f) Agnes 2024         (d) Číhaná 2024 0.00018049 0.001  0.028
+2           (f) Agnes 2024         (c) Číhaná 2021 0.00013060 0.033  0.759
+4           (f) Agnes 2024        (e) Čiperka 2025 0.00012302 0.036  0.792
+7           (f) Agnes 2024 (a) Farská kyselka 2021 0.00018846 0.002  0.054
+11          (f) Agnes 2024 (b) Farská kyselka 2025 0.00013983 0.019  0.456
+20 (a) Farská kyselka 2021 (g) Kyselecký hamr 2024 0.00011666 0.044  0.924
+23         (d) Číhaná 2024       (h) Radiovka 2024 0.00015424 0.011  0.275
+26 (a) Farská kyselka 2021       (h) Radiovka 2024 0.00016220 0.007  0.182
+saved Fig_disparity (.png, .svg)
+
+==================== sessionInfo ====================
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Slovak_Slovakia.utf8  LC_CTYPE=Slovak_Slovakia.utf8   
+[3] LC_MONETARY=Slovak_Slovakia.utf8 LC_NUMERIC=C                    
+[5] LC_TIME=Slovak_Slovakia.utf8    
+
+time zone: Europe/Bratislava
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] geomorph_4.1.2 Matrix_1.7-3   RRPP_2.2.6    
+
+loaded via a namespace (and not attached):
+ [1] jsonlite_2.0.0      gtable_0.3.6        dplyr_1.2.1        
+ [4] compiler_4.5.1      tidyselect_1.2.1    Rcpp_1.1.2         
+ [7] parallel_4.5.1      tidyr_1.3.2         splines_4.5.1      
+[10] scales_1.4.0        fastmap_1.2.0       boot_1.3-31        
+[13] lattice_0.22-7      ggplot2_4.0.4       R6_2.6.1           
+[16] generics_0.1.4      htmlwidgets_1.6.4   rbibutils_2.4.1    
+[19] MASS_7.3-65         tibble_3.3.1        nloptr_2.2.1       
+[22] minqa_1.2.8         pillar_1.11.1       RColorBrewer_1.1-3 
+[25] rlang_1.3.0         S7_0.2.2            viridisLite_0.4.3  
+[28] plotly_4.12.1       cli_3.6.6           magrittr_2.0.5     
+[31] Rdpack_2.6.6        digest_0.6.39       grid_4.5.1         
+[34] lme4_2.1-0          lifecycle_1.0.5     nlme_3.1-168       
+[37] reformulas_0.4.4    vctrs_0.7.3         data.table_1.18.6.1
+[40] glue_1.8.1          farver_2.1.2        ape_5.8-1          
+[43] purrr_1.2.2         httr_1.4.9          htmltools_0.5.9    
+[46] jpeg_0.1-11         tools_4.5.1         pkgconfig_2.0.3    
+
+Done. Outputs in C:\Users\ASUS\Desktop\Diploma thesis\7. Shape_R\ALL
+> 
+> 

@@ -1,0 +1,314 @@
+
+R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
+Copyright (C) 2025 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+[Previously saved workspace restored]
+
+> R.version.string; packageVersion("geomorph"); packageVersion("RRPP"); packageVersion("shapes")
+[1] "R version 4.5.1 (2025-06-13 ucrt)"
+[1] ‘4.1.1’
+[1] ‘2.2.0’
+[1] ‘1.2.8’
+> base3 <- "D:/DP_FINAL/3. Symmetry_R"
+> for (f in c("symmetrize_top_bottom.R", "symmetrize_left_right.R", "symmetrize_D2.R", "test_symmetrize_D2.R"))
++   source(file.path(base3, f))
+> samples <- Filter(function(d) basename(d) != "ALL" && file.exists(file.path(d, "mean.tps")),
++                   list.dirs(base3, recursive = FALSE))
+> basename(samples)
+[1] "agnes_hno3_2024_12_27"         "cihana_h2o2_2024_07_04"       
+[3] "cihanasl_h2o2_2021_07_14"      "ciperka_h2o2_2025_04_28"      
+[5] "farskakyselka_h2o2_2021_10_28" "farskakyselka_hno3_2025_03_11"
+[7] "kyseleckyhamr_hno3_2024_10_26" "radiovka_hno3_2024_12_27"     
+> symmetrize_top_bottom(file.path(base3, "ALL"))
+
+No curves detected; all points appear to be fixed landmarks.
+>>  240  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/ALL/mean.tps 
+>> sym  90.95  %, asym  9.05  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\ALL\symmetry_top_bottom 
+Warning messages:
+1: package ‘geomorph’ was built under R version 4.5.3 
+2: package ‘RRPP’ was built under R version 4.5.3 
+3: package ‘Matrix’ was built under R version 4.5.3 
+4: package ‘shapes’ was built under R version 4.5.3 
+> for (d in samples) tryCatch(symmetrize_top_bottom(d), error = function(e) message("!! ", basename(d), ": ", conditionMessage(e)))
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/agnes_hno3_2024_12_27/mean.tps 
+>> sym  75.99  %, asym  24.01  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\agnes_hno3_2024_12_27\symmetry_top_bottom 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/cihana_h2o2_2024_07_04/mean.tps 
+>> sym  82.54  %, asym  17.46  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\cihana_h2o2_2024_07_04\symmetry_top_bottom 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/cihanasl_h2o2_2021_07_14/mean.tps 
+>> sym  76.61  %, asym  23.39  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\cihanasl_h2o2_2021_07_14\symmetry_top_bottom 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/ciperka_h2o2_2025_04_28/mean.tps 
+>> sym  73.46  %, asym  26.54  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\ciperka_h2o2_2025_04_28\symmetry_top_bottom 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/farskakyselka_h2o2_2021_10_28/mean.tps 
+>> sym  88.9  %, asym  11.1  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\farskakyselka_h2o2_2021_10_28\symmetry_top_bottom 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/farskakyselka_hno3_2025_03_11/mean.tps 
+>> sym  80.85  %, asym  19.15  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\farskakyselka_hno3_2025_03_11\symmetry_top_bottom 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/kyseleckyhamr_hno3_2024_10_26/mean.tps 
+>> sym  94.52  %, asym  5.48  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\kyseleckyhamr_hno3_2024_10_26\symmetry_top_bottom 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/radiovka_hno3_2024_12_27/mean.tps 
+>> sym  76.8  %, asym  23.2  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\radiovka_hno3_2024_12_27\symmetry_top_bottom 
+> symmetrize_left_right(file.path(base3, "ALL"))
+
+No curves detected; all points appear to be fixed landmarks.
+>>  240  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/ALL/mean.tps 
+>> sym  88.12  %, asym  11.88  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\ALL\symmetry_left_right 
+> for (d in samples) tryCatch(symmetrize_left_right(d), error = function(e) message("!! ", basename(d), ": ", conditionMessage(e)))
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/agnes_hno3_2024_12_27/mean.tps 
+>> sym  70.46  %, asym  29.54  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\agnes_hno3_2024_12_27\symmetry_left_right 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/cihana_h2o2_2024_07_04/mean.tps 
+>> sym  75.09  %, asym  24.91  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\cihana_h2o2_2024_07_04\symmetry_left_right 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/cihanasl_h2o2_2021_07_14/mean.tps 
+>> sym  65.32  %, asym  34.68  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\cihanasl_h2o2_2021_07_14\symmetry_left_right 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/ciperka_h2o2_2025_04_28/mean.tps 
+>> sym  62.94  %, asym  37.06  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\ciperka_h2o2_2025_04_28\symmetry_left_right 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/farskakyselka_h2o2_2021_10_28/mean.tps 
+>> sym  84.2  %, asym  15.8  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\farskakyselka_h2o2_2021_10_28\symmetry_left_right 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/farskakyselka_hno3_2025_03_11/mean.tps 
+>> sym  78.45  %, asym  21.55  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\farskakyselka_hno3_2025_03_11\symmetry_left_right 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/kyseleckyhamr_hno3_2024_10_26/mean.tps 
+>> sym  93.15  %, asym  6.85  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\kyseleckyhamr_hno3_2024_10_26\symmetry_left_right 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/radiovka_hno3_2024_12_27/mean.tps 
+>> sym  75.29  %, asym  24.71  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\radiovka_hno3_2024_12_27\symmetry_left_right 
+> symmetrize_D2(file.path(base3, "ALL"))
+
+No curves detected; all points appear to be fixed landmarks.
+>>  240  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/ALL/mean.tps 
+>> symmetric  82.63  %, asym_LR  8.66  %, asym_TB  5.52  %, asym_rot  3.18  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\ALL\symmetry_D2 
+> for (d in samples) tryCatch(symmetrize_D2(d), error = function(e) message("!! ", basename(d), ": ", conditionMessage(e)))
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/agnes_hno3_2024_12_27/mean.tps 
+>> symmetric  57.88  %, asym_LR  20.31  %, asym_TB  12.94  %, asym_rot  8.86  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\agnes_hno3_2024_12_27\symmetry_D2 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/cihana_h2o2_2024_07_04/mean.tps 
+>> symmetric  65.95  %, asym_LR  18.15  %, asym_TB  9.38  %, asym_rot  6.52  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\cihana_h2o2_2024_07_04\symmetry_D2 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/cihanasl_h2o2_2021_07_14/mean.tps 
+>> symmetric  51.7  %, asym_LR  27.82  %, asym_TB  13.74  %, asym_rot  6.75  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\cihanasl_h2o2_2021_07_14\symmetry_D2 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/ciperka_h2o2_2025_04_28/mean.tps 
+>> symmetric  48.65  %, asym_LR  28.49  %, asym_TB  14.65  %, asym_rot  8.21  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\ciperka_h2o2_2025_04_28\symmetry_D2 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/farskakyselka_h2o2_2021_10_28/mean.tps 
+>> symmetric  77.06  %, asym_LR  12.63  %, asym_TB  7.21  %, asym_rot  3.09  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\farskakyselka_h2o2_2021_10_28\symmetry_D2 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/farskakyselka_hno3_2025_03_11/mean.tps 
+>> symmetric  67.2  %, asym_LR  14.97  %, asym_TB  11.59  %, asym_rot  6.23  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\farskakyselka_hno3_2025_03_11\symmetry_D2 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/kyseleckyhamr_hno3_2024_10_26/mean.tps 
+>> symmetric  89.5  %, asym_LR  5.17  %, asym_TB  3.67  %, asym_rot  1.66  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\kyseleckyhamr_hno3_2024_10_26\symmetry_D2 
+
+No curves detected; all points appear to be fixed landmarks.
+>>  30  valves,  68  points:  D:/DP_FINAL/3. Symmetry_R/radiovka_hno3_2024_12_27/mean.tps 
+>> symmetric  62.54  %, asym_LR  15.36  %, asym_TB  13.2  %, asym_rot  8.9  % 
+>> done:  D:\DP_FINAL\3. Symmetry_R\radiovka_hno3_2024_12_27\symmetry_D2 
+> for (d in c(file.path(base3, "ALL"), samples)) {
++   x <- read.delim(file.path(d, "symmetry_D2", "components.txt"))
++   cat(sprintf("%-32s LR %.2f%% share %.3f -> DA_LR %.2f%% | TB share %.3f | rot share %.3f\n",
++       basename(d), x$percent[2], x$share_directional[2], x$percent[2] * x$share_directional[2],
++       x$share_directional[3], x$share_directional[4]))
++ }
+ALL                              LR 8.66% share 0.438 -> DA_LR 3.80% | TB share 0.053 | rot share 0.002
+agnes_hno3_2024_12_27            LR 20.31% share 0.452 -> DA_LR 9.19% | TB share 0.097 | rot share 0.035
+cihana_h2o2_2024_07_04           LR 18.15% share 0.492 -> DA_LR 8.93% | TB share 0.103 | rot share 0.017
+cihanasl_h2o2_2021_07_14         LR 27.82% share 0.447 -> DA_LR 12.42% | TB share 0.024 | rot share 0.046
+ciperka_h2o2_2025_04_28          LR 28.49% share 0.486 -> DA_LR 13.86% | TB share 0.066 | rot share 0.019
+farskakyselka_h2o2_2021_10_28    LR 12.63% share 0.564 -> DA_LR 7.12% | TB share 0.068 | rot share 0.076
+farskakyselka_hno3_2025_03_11    LR 14.97% share 0.462 -> DA_LR 6.92% | TB share 0.138 | rot share 0.032
+kyseleckyhamr_hno3_2024_10_26    LR 5.17% share 0.523 -> DA_LR 2.70% | TB share 0.065 | rot share 0.098
+radiovka_hno3_2024_12_27         LR 15.36% share 0.308 -> DA_LR 4.73% | TB share 0.136 | rot share 0.053
+> test_symmetrize_D2(file.path(base3, "ALL"))
+
+No curves detected; all points appear to be fixed landmarks.
+
+No curves detected; all points appear to be fixed landmarks.
+
+No curves detected; all points appear to be fixed landmarks.
+
+No curves detected; all points appear to be fixed landmarks.
+
+No curves detected; all points appear to be fixed landmarks.
+
+===== D2 synthetic test (percent of total variation) =====
+        symmetric asym_LR asym_TB asym_rot r_size
+width      99.055   0.318   0.313    0.313  0.688
+bow        72.559  26.103   0.674    0.664  0.998
+club       35.514   0.330  63.838    0.318  1.000
+sigmoid    52.014   0.488   0.477   47.021  0.999
+width -> symmetric 
+  OK    asymmetric components at noise level (0.94 %)
+
+No curves detected; all points appear to be fixed landmarks.
+  OK    symmetrized shapes symmetric along both axes (max 3.9e-08)
+bow -> asym_LR 
+  OK    95.1 % of the asymmetric variation in asym_LR
+  OK    per-valve asym_LR follows the size of the deformation (r = 0.998)
+
+No curves detected; all points appear to be fixed landmarks.
+  OK    symmetrized shapes symmetric along both axes (max 4.6e-07)
+club -> asym_TB 
+  OK    99.0 % of the asymmetric variation in asym_TB
+  OK    per-valve asym_TB follows the size of the deformation (r = 1.000)
+
+No curves detected; all points appear to be fixed landmarks.
+  OK    symmetrized shapes symmetric along both axes (max 8.2e-07)
+sigmoid -> asym_rot 
+  OK    98.0 % of the asymmetric variation in asym_rot
+  OK    per-valve asym_rot follows the size of the deformation (r = 0.999)
+
+No curves detected; all points appear to be fixed landmarks.
+  OK    symmetrized shapes symmetric along both axes (max 8.2e-08)
+units of per_valve_components
+
+No curves detected; all points appear to be fixed landmarks.
+
+No curves detected; all points appear to be fixed landmarks.
+  OK    asym_total / Procrustes distance from the symmetrized shape: median 1.001 (should be ~1)
+directional bow (the same in every valve)
+
+No curves detected; all points appear to be fixed landmarks.
+  OK    share_directional of asym_LR = 0.968 (high = shared by all valves)
+  OK    random bow: share_directional of asym_LR = 0.000 (low = individual)
+  OK    directional bow removed in asym_LR_FA: median asym_LR 0.0189, asym_LR_FA 0.0032
+  OK    random bow kept in asym_LR_FA
+  OK    real data, left_right: asym % of the one-axis script 11.88 vs D2 11.85
+  OK    real data, top_bottom: asym % of the one-axis script 9.05 vs D2 8.70
+> source(file.path(base3, "check_sliding.R"))
+> check_sliding(file.path(base3, "ALL"), "top_bottom")
+
+No curves detected; all points appear to be fixed landmarks.
+>> ALL | axis top_bottom | 240 valves
+                   symmetric asymmetric  var_total var_symmetric var_asymmetric
+without_sliding     90.95000    9.04800  0.0010470     0.0009521      9.472e-05
+with_sliding_BE     80.28000   19.72000  0.0024660     0.0019800      4.863e-04
+with_sliding_ProcD  90.99000    9.01000  0.0009066     0.0008249      8.168e-05
+difference_BE      -10.67000   10.67000  0.0014190     0.0010270      3.916e-04
+difference_ProcD     0.03832   -0.03832 -0.0001403    -0.0001272     -1.304e-05
+>> saved: D:\DP_FINAL\3. Symmetry_R\ALL\sliding_check\sliding_check_top_bottom.txt
+> check_sliding(file.path(base3, "ALL"), "left_right")
+
+No curves detected; all points appear to be fixed landmarks.
+>> ALL | axis left_right | 240 valves
+                   symmetric asymmetric  var_total var_symmetric var_asymmetric
+without_sliding      88.1200    11.8800  0.0010850     0.0009561      1.289e-04
+with_sliding_BE      84.5900    15.4100  0.0024920     0.0021080      3.840e-04
+with_sliding_ProcD   88.5600    11.4400  0.0009448     0.0008367      1.081e-04
+difference_BE        -3.5260     3.5260  0.0014070     0.0011520      2.551e-04
+difference_ProcD      0.4405    -0.4405 -0.0001402    -0.0001194     -2.082e-05
+>> saved: D:\DP_FINAL\3. Symmetry_R\ALL\sliding_check\sliding_check_left_right.txt
+> source(file.path(base3, "check_sliding_displacement.R"))
+> check_sliding_displacement(file.path(base3, "ALL"), "top_bottom")
+
+No curves detected; all points appear to be fixed landmarks.
+>> ALL | axis top_bottom | 240 valves | GPA x3 ...
+>> mean gap between neighbouring outline points: 1.77 (um)
+>> 'none' = GPA without sliding (should be ~0 everywhere, checks the method)
+      tangential_median tangential_p95 tangential_max normal_median normal_p95 off_outline_median off_outline_p95 off_outline_max
+none           3.58e-05       0.000379        0.00403      5.37e-05    0.00156           5.33e-05         0.00155           0.014
+BE             3.71e-01       1.370000        4.18000      2.82e-03    0.03670           1.20e-02         0.06820           0.227
+ProcD          8.70e-02       0.359000        0.91200      1.01e-03    0.01130           3.97e-03         0.05820           0.254
+      spacing_cv
+none     0.00591
+BE       0.08230
+ProcD    0.05320
+>> BE    mean tangential shift: near apices 0.28, elsewhere 0.60 | mean off-outline: near apices 0.031, elsewhere 0.015
+>> ProcD mean tangential shift: near apices 0.17, elsewhere 0.10 | mean off-outline: near apices 0.027, elsewhere 0.005
+>> saved: D:\DP_FINAL\3. Symmetry_R\ALL\sliding_check\sliding_displacement_top_bottom_summary.txt
+          D:\DP_FINAL\3. Symmetry_R\ALL\sliding_check\sliding_displacement_top_bottom_landmarks.csv
+          D:\DP_FINAL\3. Symmetry_R\ALL\sliding_check\sliding_displacement_top_bottom.png
+> check_sliding_displacement(file.path(base3, "ALL"), "left_right")
+
+No curves detected; all points appear to be fixed landmarks.
+>> ALL | axis left_right | 240 valves | GPA x3 ...
+>> mean gap between neighbouring outline points: 1.77 (um)
+>> 'none' = GPA without sliding (should be ~0 everywhere, checks the method)
+      tangential_median tangential_p95 tangential_max normal_median normal_p95 off_outline_median off_outline_p95 off_outline_max
+none           4.07e-05       0.000414        0.00476      6.81e-05    0.00169           6.77e-05         0.00169          0.0152
+BE             3.71e-01       1.370000        4.35000      3.28e-03    0.03600           1.20e-02         0.06940          0.2310
+ProcD          8.64e-02       0.358000        0.93300      1.03e-03    0.01190           4.03e-03         0.05770          0.2620
+      spacing_cv
+none     0.00591
+BE       0.08210
+ProcD    0.05330
+>> BE    mean tangential shift: near apices 0.28, elsewhere 0.59 | mean off-outline: near apices 0.031, elsewhere 0.015
+>> ProcD mean tangential shift: near apices 0.17, elsewhere 0.10 | mean off-outline: near apices 0.027, elsewhere 0.005
+>> saved: D:\DP_FINAL\3. Symmetry_R\ALL\sliding_check\sliding_displacement_left_right_summary.txt
+          D:\DP_FINAL\3. Symmetry_R\ALL\sliding_check\sliding_displacement_left_right_landmarks.csv
+          D:\DP_FINAL\3. Symmetry_R\ALL\sliding_check\sliding_displacement_left_right.png
+> 
