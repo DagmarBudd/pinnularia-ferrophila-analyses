@@ -8,7 +8,7 @@
 | 2 The Landmark Maker | [thelandmarkmaker](https://github.com/DagmarBudd/thelandmarkmaker) |
 | 3 analyses (R, Python, PAST) and this documentation | [pinnularia-ferrophila-analyses](https://github.com/DagmarBudd/pinnularia-ferrophila-analyses) |
 
-Data (photos, labels, model weights, crops, landmark files, R outputs): Zenodo, **[ZENODO DOI]** (without the ČGS chemistry, see `data_availability.md`).
+Data (photos, labels, model weights, crops, landmark files, R outputs): Zenodo, [10.5281/zenodo.25075548](https://doi.org/10.5281/zenodo.25075548) (without the ČGS chemistry, see `data_availability.md`).
 
 ## 1. Data flow
 

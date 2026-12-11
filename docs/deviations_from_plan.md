@@ -8,7 +8,7 @@
 | 2 The Landmark Maker | [thelandmarkmaker](https://github.com/DagmarBudd/thelandmarkmaker) |
 | 3 analyses (R, Python, PAST) and this documentation | [pinnularia-ferrophila-analyses](https://github.com/DagmarBudd/pinnularia-ferrophila-analyses) |
 
-Data (photos, labels, model weights, crops, landmark files, R outputs): Zenodo, **[ZENODO DOI]** (without the ČGS chemistry, see `data_availability.md`).
+Data (photos, labels, model weights, crops, landmark files, R outputs): Zenodo, [10.5281/zenodo.25075548](https://doi.org/10.5281/zenodo.25075548) (without the ČGS chemistry, see `data_availability.md`).
 
 The thesis project started with a planned pipeline. The code changed during the work. Where the plan and
 the code differ, **the code is what produced the results**. This table lists every difference.

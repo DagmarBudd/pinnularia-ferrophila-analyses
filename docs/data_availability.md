@@ -9,7 +9,7 @@
 | 3 analyses (R, Python, PAST) and this documentation | [pinnularia-ferrophila-analyses](https://github.com/DagmarBudd/pinnularia-ferrophila-analyses) |
 
 All three repositories and the data package on Zenodo are public from the submission of the thesis.
-Zenodo DOI: **[ZENODO DOI]**.
+Zenodo DOI: [10.5281/zenodo.25075548](https://doi.org/10.5281/zenodo.25075548).
 
 The repositories contain the code, the documentation and small text logs. The data package on Zenodo contains:
 
