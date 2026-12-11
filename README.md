@@ -10,7 +10,7 @@ Part 3 of the workflow of the Master's thesis **Phenotypic Plasticity of the Dia
 | 2 The Landmark Maker | [thelandmarkmaker](https://github.com/DagmarBudd/thelandmarkmaker) |
 | 3 analyses (R, Python, PAST) and this documentation | [pinnularia-ferrophila-analyses](https://github.com/DagmarBudd/pinnularia-ferrophila-analyses) |
 
-Data (photos, labels, model weights, crops, landmark files, R outputs): Zenodo, **[ZENODO DOI]**.
+Data (photos, labels, model weights, crops, landmark files, R outputs): Zenodo, [10.5281/zenodo.25075548](https://doi.org/10.5281/zenodo.25075548).
 
 Input: the landmark export of part 2 (`06_export_r/gross_only/`, 240 valves, ALL + 8 samples) and, for the
 statistics against the environment, the chemistry of the localities.

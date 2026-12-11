@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Valve shape, asymmetry and allometry of Pinnularia ferrophila: analyses"
+abstract: "Part 3 of the workflow of the Master's thesis Phenotypic Plasticity of the Diatom Pinnularia ferrophila in Iron-Rich Mineral Springs (Charles University, 2026): symmetry analyses, allometry, PCA and statistics in R (geomorph) and Python."
+authors:
+  - family-names: Budd
+    given-names: Dagmar Marguerite
+    orcid: "https://orcid.org/0009-0000-9775-3583"
+    affiliation: "Charles University, Faculty of Science"
+license: MIT
+repository-code: "https://github.com/DagmarBudd/pinnularia-ferrophila-analyses"
+keywords:
+  - Pinnularia ferrophila
+  - diatoms
+  - geometric morphometrics
+  - fluctuating asymmetry
+  - directional asymmetry
+  - geomorph
+references:
+  - type: data
+    title: "Data for: Phenotypic Plasticity of the Diatom Pinnularia ferrophila in Iron-Rich Mineral Springs"
+    authors:
+      - family-names: Budd
+        given-names: Dagmar Marguerite
+        orcid: "https://orcid.org/0009-0000-9775-3583"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.25075548
+    license: CC-BY-4.0
